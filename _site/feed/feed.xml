@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet href="pretty-atom-feed.xsl" type="text/xsl"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Blog Title</title>
+  <subtitle>This is a longer description about your blog.</subtitle>
+  <link href="https://example.com/feed/feed.xml" rel="self" />
+  <link href="https://example.com/" />
+  <updated>2026-02-18T04:58:00Z</updated>
+  <id>https://example.com/</id>
+  <author>
+    <name>Your Name</name>
+  </author>
+  <entry>
+    <title>Deploying the Lunite Dashboard</title>
+    <link href="https://example.com/blog/2026-02-18-lunite-web/" />
+    <updated>2026-02-18T04:58:00Z</updated>
+    <id>https://example.com/blog/2026-02-18-lunite-web/</id>
+    <content type="html">&lt;p&gt;In case you didn&#39;t know me yet, I used to like jpop culture like idols. So there are a lesser known idol group called chika idol. They&#39;re not huge as &lt;a href=&quot;https://www.akb48.co.jp/&quot;&gt;AKB48&lt;/a&gt; or even &lt;a href=&quot;https://jkt48.com&quot;&gt;JKT48&lt;/a&gt;, and they&#39;re usually perform in a small japanese events. So there is a group called &amp;quot;Lunite&amp;quot; originates from Bandung, West Java. I really like their concept, costumes, and their song(as per today, they still have 1 song). So I volunteered to create their digital needs like homepage, dashboard, etc. With the &lt;a href=&quot;https://example.com/blog/2026-02-18-my-huge-yet-small-architecture&quot;&gt;architecture&lt;/a&gt; I had, the only fund needed to host their websites is only domain. This documentation explains how I deployed the Lunite dashboard so that it’s accessible on the internet.&lt;/p&gt;
+&lt;h2 id=&quot;purpose&quot;&gt;Purpose&lt;/h2&gt;
+&lt;p&gt;The main purpose of their homepage is to introduce Lunite group to wide audiences. This is simple and can quickly deployed less than a day. So I just grab the source from my friends, and just host it on my servers. Unfortunately for the first iteration I&#39;m not involved in web development process. I&#39;m just the guy who make it accessible from internet. The last thing to do is pointing their domain (lunite.com) to my public IP. Easy.&lt;/p&gt;
+&lt;h2 id=&quot;prerequisites&quot;&gt;Prerequisites&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Domain (e.g., lunite.com)&lt;/li&gt;
+&lt;li&gt;Public IP for server&lt;/li&gt;
+&lt;li&gt;Access to DNS management (e.g., cloudflare)&lt;/li&gt;
+&lt;li&gt;Caddy (optional if your VPS is different from your hosting)&lt;/li&gt;
+&lt;li&gt;Tailscale (optional)&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&quot;scope&quot;&gt;Scope&lt;/h2&gt;
+&lt;p&gt;This document only covers making the dashboard publicly accessible. It does not cover building the dashboard or its content.&lt;/p&gt;
+&lt;h2 id=&quot;steps&quot;&gt;Steps&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Prepare your server&lt;/li&gt;
+&lt;li&gt;Install necessary software (e.g., Caddy, Tailscale)&lt;/li&gt;
+&lt;li&gt;Ensure SSH access&lt;/li&gt;
+&lt;li&gt;Connect VPS to home server&lt;/li&gt;
+&lt;li&gt;Set up Tailscale&lt;/li&gt;
+&lt;li&gt;Verify connectivity&lt;/li&gt;
+&lt;li&gt;Configure DNS&lt;/li&gt;
+&lt;li&gt;Add A record pointing domain to your public IP&lt;/li&gt;
+&lt;li&gt;Confirm DNS propagation&lt;/li&gt;
+&lt;li&gt;Set up reverse proxy&lt;/li&gt;
+&lt;li&gt;Configure Caddy to proxy to your internal server&lt;/li&gt;
+&lt;li&gt;Verify deployment&lt;/li&gt;
+&lt;li&gt;Visit your domain to confirm it serves the dashboard&lt;/li&gt;
+&lt;li&gt;Check logs for errors&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&quot;what-could-go-wrong-what-should-you-check&quot;&gt;What could go wrong/What should you check&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;DNS propagation may take time&lt;/li&gt;
+&lt;li&gt;Firewalls blocking traffic&lt;/li&gt;
+&lt;li&gt;Tailscale not connecting&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&quot;how-it-works&quot;&gt;How it works&lt;/h2&gt;
+&lt;pre&gt;&lt;code&gt;        internet → DNS → public IP → VPS
+                                      ↓
+                                 Tailscale → Home Server
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2 id=&quot;related-docs&quot;&gt;Related Docs&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;a href=&quot;https://example.com/blog/2026-02-18-my-huge-yet-small-architecture&quot;&gt;My Architecture&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://example.com/blog/2026-02-18-caddy&quot;&gt;Caddy&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://example.com/blog/2026-02-18-lunite-web/blog/2026-02-18-tailscale&quot;&gt;Tailscale&lt;/a&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&quot;revision-history&quot;&gt;Revision History&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;v1.0 (2026-02-18) Initial doc&lt;/li&gt;
+&lt;li&gt;v1.01 (2026-02-18) Revised typo&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Who Am I?</title>
+    <link href="https://example.com/blog/2026-02-17-who-am-i/" />
+    <updated>2026-02-17T14:59:00Z</updated>
+    <id>https://example.com/blog/2026-02-17-who-am-i/</id>
+    <content type="html">&lt;p&gt;So, I just realized that I haven&#39;t introduced myself properly. Writing is not my thing, so just enjoy some blogs looks unpolished/unprofessional. Because that exactly my goal hehe.&lt;/p&gt;
+&lt;h2 id=&quot;intro&quot;&gt;Intro&lt;/h2&gt;
+&lt;p&gt;So who exactly me? I&#39;m a Web Developer with 5+ years of experience. My skills range from from frontend, backend, to automation and devops. I have a lot of toy projects which can&#39;t be showed on my CV. So I show it here.&lt;/p&gt;
+&lt;h2 id=&quot;how-i-got-here&quot;&gt;How I Got Here&lt;/h2&gt;
+&lt;p&gt;My journey starts from IT consultant company in South Jakarta. Mainly doing mobile stuff like React Native and Flutter. After a while, I moved to web based projects. And that&#39;s what I do until now. I can&#39;t call myself expert on web, but I do know a lot of things. Other than web thing, I know a little bit about deployment and networking too. After this first company, my next companies always hire me as a web developer. So here I am, a typescript web developer.&lt;/p&gt;
+&lt;h2 id=&quot;skills-things-i-do&quot;&gt;Skills / Things I Do&lt;/h2&gt;
+&lt;p&gt;My primary skill is Typescript. But after using Linux for over 10 years, I can confidently say I&#39;m proficient with Linux commands. It allows me for Devops thing like CI/CD or automation. This skill also makes docker easier to understand.&lt;/p&gt;
+&lt;h2 id=&quot;what-i-m-doing-now&quot;&gt;What I’m Doing Now&lt;/h2&gt;
+&lt;p&gt;Currently doing random stuff with typescript and any open source projects. I find it addicting to deploy stuffs and try it for my daily workflow. If I find it useful, I&#39;ll keep it online. I love to deploy game servers too! Games I’ve deployed in the past include: ARK: Survival Evolved, Minecraft, Terraria, Project Zomboid. I&#39;m also interested in hosting an optimized JVM for Minecraft servers as it rely heavily on JVM.&lt;/p&gt;
+&lt;h2 id=&quot;fun-stuff&quot;&gt;Fun Stuff&lt;/h2&gt;
+&lt;p&gt;I like to play Minecraft, especially automation modpack. I also like Factorio. It&#39;s the real test to my engineering skills. I read novel too! My current reads are: Agatha Christie&#39;s &amp;quot;Poirot&#39;s early cases&amp;quot; and Shoji Shimada&#39;s &amp;quot;The Tokyo Zodiac Mureders&amp;quot;. I like doing graphic stuff, but currently I&#39;m not in the mood.&lt;/p&gt;
+&lt;h2 id=&quot;contact&quot;&gt;Contact&lt;/h2&gt;
+&lt;p&gt;For formality, you can email me &lt;a href=&quot;mailto:mail@sankl.com&quot;&gt;mail@sankl.com&lt;/a&gt;. If you just want to talk fun stuff, feel free to hit me &lt;a href=&quot;https://twitter.com/kl__san&quot;&gt;@kl__san&lt;/a&gt;. I unfortunately doesn&#39;t use another social media as much as twitter. So I will not list them here. Feel free to download the CV above if you interested to work with me!&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>SSL</title>
+    <link href="https://example.com/blog/2026-02-17-ssl/" />
+    <updated>2026-02-17T12:35:00Z</updated>
+    <id>https://example.com/blog/2026-02-17-ssl/</id>
+    <content type="html">&lt;p&gt;In this post I will explain what is SSL, what is it for, and how to configure it. Remember, it&#39;s for my own documentation. If you want a proper tutorial, you can find it on medium or youtube.&lt;/p&gt;
+&lt;h3 id=&quot;what-is-ssl&quot;&gt;What is SSL?&lt;/h3&gt;
+&lt;p&gt;Based on google, SSL or Secure Sockets Layer is a foundational internet security protocol that encrypts data transmitted between a web server and a browser, creating a secure HTTPS connection. While SSL already replaced by TLS(Transport Layer Security), the term SSL still widely used.&lt;/p&gt;
+&lt;h3 id=&quot;why-ssl&quot;&gt;Why SSL?&lt;/h3&gt;
+&lt;p&gt;As modern internet, SSL is pretty much essential. Even your website doesn&#39;t collect information, your browser still defaults using https. If you can provide secure connection, then browser will not show the content of your website.&lt;/p&gt;
+&lt;p&gt;&lt;picture&gt;&lt;source type=&quot;image/avif&quot; srcset=&quot;https://example.com/blog/2026-02-17-ssl/2n2Uc5sOtJ-637.avif 637w&quot;&gt;&lt;source type=&quot;image/webp&quot; srcset=&quot;https://example.com/blog/2026-02-17-ssl/2n2Uc5sOtJ-637.webp 637w&quot;&gt;&lt;img loading=&quot;lazy&quot; decoding=&quot;async&quot; src=&quot;https://example.com/blog/2026-02-17-ssl/2n2Uc5sOtJ-637.png&quot; alt=&quot;&quot; width=&quot;637&quot; height=&quot;434&quot;&gt;&lt;/picture&gt;&lt;/p&gt;
+&lt;h3 id=&quot;how-to-provide-secure-connection&quot;&gt;How to provide secure connection&lt;/h3&gt;
+&lt;p&gt;If you use cloudflare to manage your DNS, then what you have to do is toggle on the orange cloud. However, if you want to provide secure connection yourself, you can use &lt;a href=&quot;https://letsencrypt.org/&quot;&gt;Let&#39;s Encrypt&lt;/a&gt;. If you choose let&#39;s encrypt route, then you have to have ACME Client. I know, complicated. It&#39;s not over tho. To get ACME client for free, you can host &lt;a href=&quot;https://certbot.eff.org/&quot;&gt;Certbot&lt;/a&gt;. Then only after ACME client running, you can use let&#39;s encrypt.&lt;/p&gt;
+&lt;h3 id=&quot;then-what&quot;&gt;Then what?&lt;/h3&gt;
+&lt;p&gt;Then you use it on your server whichever has the public IP. If you use something like &lt;a href=&quot;https://caddyserver.com&quot;&gt;Caddy&lt;/a&gt; then you should always redirect all traffic to https.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Record Names</title>
+    <link href="https://example.com/blog/2026-02-17-record-names/" />
+    <updated>2026-02-17T11:36:00Z</updated>
+    <id>https://example.com/blog/2026-02-17-record-names/</id>
+    <content type="html">&lt;p&gt;In this second post I will talk about record names. This more like a note for me rather than a tutorial. This is something that isn’t really required when you use free hosting, but becomes important if you choose not to use it. Feel free to correct me in &lt;a href=&quot;https://twitter.com/kl__san&quot;&gt;twitter DM&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&quot;what-is-dns&quot;&gt;What is DNS?&lt;/h3&gt;
+&lt;p&gt;DNS is like human-readable address for computer. Rather than IP, you can use yourdomain.com in the browser to go to that specific server(computer).&lt;/p&gt;
+&lt;h3 id=&quot;how-to-point-your-domain-to-your-server&quot;&gt;How to point your domain to your server?&lt;/h3&gt;
+&lt;p&gt;After you bought a domain, you should point the domain to your server which has public IP. It&#39;s important that you have public IP. How to point it? You have to create an A record and fill your public IP. Below, I use Cloudflare as an example. If you use another dns manager, it&#39;s just slightly different.&lt;/p&gt;
+&lt;p&gt;&lt;picture&gt;&lt;source type=&quot;image/avif&quot; srcset=&quot;https://example.com/blog/2026-02-17-record-names/i8-xJaUEwQ-858.avif 858w&quot;&gt;&lt;source type=&quot;image/webp&quot; srcset=&quot;https://example.com/blog/2026-02-17-record-names/i8-xJaUEwQ-858.webp 858w&quot;&gt;&lt;img loading=&quot;lazy&quot; decoding=&quot;async&quot; src=&quot;https://example.com/blog/2026-02-17-record-names/i8-xJaUEwQ-858.png&quot; alt=&quot;&quot; width=&quot;858&quot; height=&quot;65&quot;&gt;&lt;/picture&gt;&lt;/p&gt;
+&lt;p&gt;If you use cloudflare, there is a toggle button to proxy the connection to them. Use it to get free &lt;a href=&quot;https://example.com/blog/2026-02-17-ssl&quot;&gt;SSL&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Now you can go to yourdomain.com and it will show your hosted web on the server.&lt;/p&gt;
+&lt;h3 id=&quot;other-record-types&quot;&gt;Other Record Types&lt;/h3&gt;
+&lt;p&gt;Record names have another function like subdomain and email (these are the only ones I’ve learned so far). CNAME for subdomain, MX for mail. And many more like TXT, PTR, SRV, etc. 🥴🥴&lt;/p&gt;
+&lt;h3 id=&quot;using-cname-record&quot;&gt;Using CNAME Record&lt;/h3&gt;
+&lt;p&gt;It&#39;s the second easiest part for me haha. It will create subdomain. You can use this subdomain just like the main domain. In short, you can get unlimited web with just 1 domain. Usage example:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;blog        IN CNAME   example.org. (your main domain)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;You can use this for forwarding TCP connection (don&#39;t activate orange cloud if using cloudflare). You can use this for minecraft or any game server.&lt;/p&gt;
+&lt;h3 id=&quot;using-mx-record&quot;&gt;Using MX Record&lt;/h3&gt;
+&lt;p&gt;This is the confusing one. This is basically a mailbox for your private email. But before using MX record, you have to go through man configuration such opening port 25, check your IP or domain reputation, etc. 🥴🥴🥴&lt;/p&gt;
+&lt;h3 id=&quot;other-records&quot;&gt;Other Records&lt;/h3&gt;
+&lt;p&gt;Hopefully, someday I learn all of them and update this post. ✌️&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>How I deploy this blog</title>
+    <link href="https://example.com/blog/firstpost/" />
+    <updated>2026-02-17T00:00:00Z</updated>
+    <id>https://example.com/blog/firstpost/</id>
+    <content type="html">&lt;p&gt;Hi! This is my first ever write ups on this blog :). I always wanted a platform where I can share all the workflows and architectures that stay invisible in my real projects. So, here I am hehe.&lt;/p&gt;
+&lt;p&gt;So how do I create this blog? Glad you asked. In case you didn&#39;t know, you have to have a place to host your website. It can be free hosting like &lt;a href=&quot;https://www.netlify.com&quot;&gt;Netlify&lt;/a&gt;, &lt;a href=&quot;https://www.vercel.com&quot;&gt;Vercel&lt;/a&gt;, etc. If you choose them, it&#39;s fine. 90% all your needs are already covered. But if you don&#39;t know me yet, I like to complicate things and brag it all day. So I don&#39;t use them. My reasoning is simple and sounded like a copium &amp;quot;I like to control my own data&amp;quot;.&lt;/p&gt;
+&lt;p&gt;Here&#39;s my setup:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;                Internet
+                   |
+             VPS (public IP)
+                   |
+               Tailscale
+                   |
+            Home Server (blog)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Traffic goes to my slim VPS(2 CPU cores and 2gb RAM). Then it&#39;s forwarded by &lt;a href=&quot;https://caddyserver.com&quot;&gt;Caddy&lt;/a&gt; to my home server (8 CPU cores with 16gb of RAM) right in my room. Why I need VPS? Because sadly my internet provider public IP is so damn expensive. So subscribing a VPS is managable.&lt;/p&gt;
+&lt;p&gt;Next is the domain. It is completely optional. You can buy it anywhere. But me personally, I bought it on &lt;a href=&quot;https://www.idcloudhost.com&quot;&gt;idcloudhost&lt;/a&gt;. Why I chose idcloudhost? It&#39;s its cheap.&lt;/p&gt;
+&lt;p&gt;If you have both the web server and the domain, then you can just point your domain via domain records to your website. Or just use the default subdomain given by your hosting provider idk 😜.&lt;/p&gt;
+&lt;p&gt;You actually done! People already can see your website. But for me, Im not done yet. I still have to forward the traffic from my public IP, which is my VPS to my actual home server. How do I tackle it? I use &lt;a href=&quot;https://tailscale.com/&quot;&gt;tailscale vpn&lt;/a&gt; to connect them. Then use &lt;a href=&quot;https://caddyserver.com/&quot;&gt;Caddy&lt;/a&gt; to redirect all incoming traffic.&lt;/p&gt;
+&lt;p&gt;Tada!! The blog is ready 🥰🥰&lt;/p&gt;
+&lt;p&gt;I dont give a detailed instruction because, you know, it&#39;s not a tutorial 🙃. But if you really that curious, just hit me on twitter kay? Im not saying that im an expert here, but I can do a lot of stuff. But more importantly, I learn a lot from this project. Especially with Caddy.&lt;/p&gt;
+&lt;p&gt;Well of course this first blog is shit. But what do I care? 🙄🙄&lt;/p&gt;
+</content>
+  </entry>
+</feed>
